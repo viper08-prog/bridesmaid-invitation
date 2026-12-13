@@ -48,6 +48,11 @@
     /* Pengaturan dasar warna dan tipografi */
     body {
       background-color: #FFFFFF;
+      background-image: url("./bg-image.jpg");
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #6D1A36;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -298,7 +303,7 @@
     }
   </style>
 </head>
-<body class="bg-purewhite text-burgundy antialiased selection:bg-olive selection:text-white">
+<body class="text-burgundy antialiased selection:bg-olive selection:text-white">
 
   <!-- Canvas Partikel Kelopak Bunga Burgundy & Olive -->
   <canvas id="petal-canvas"></canvas>
@@ -326,7 +331,7 @@
   <!-- =====================================================================
        1. OPENING ENVELOPE / ARCH COVER SCREEN (FULL VIEWPORT WHITE)
        ===================================================================== -->
-  <section id="cover-screen" class="fixed inset-0 z-40 bg-purewhite flex flex-col items-center justify-center p-4 sm:p-6 transition-all duration-700 ease-in-out overflow-y-auto">
+  <section id="cover-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 sm:p-6 transition-all duration-700 ease-in-out overflow-y-auto">
     <div class="w-full max-w-md mx-auto my-auto flex flex-col items-center">
       
       <!-- Label Atas -->
@@ -384,7 +389,7 @@
   <!-- =====================================================================
        MAIN CONTENT (MUNCUL SETELAH AMPLOP DIBUKA)
        ===================================================================== -->
-  <main id="main-content" class="hidden min-h-screen bg-purewhite pb-16">
+  <main id="main-content" class="hidden min-h-screen pb-16">
     
     <!-- Top Sticky Mini Bar (Putih Bersih dengan Aksen Olive & Burgundy) -->
     <header class="sticky top-0 z-30 bg-purewhite/95 backdrop-blur-md border-b border-burgundy/15 px-4 py-3">
