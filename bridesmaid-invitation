@@ -302,12 +302,12 @@
 
   <!-- Canvas Partikel Kelopak Bunga Burgundy & Olive -->
   <canvas id="petal-canvas"></canvas>
-  <audio id="background-music" src="https://cdn.jsdelivr.net/gh/viper08-prog/wedding-invitation@main/Julia%20Cole%20-%20At%20My%20Wedding.mp3" loop preload="auto"></audio>
+  <audio id="background-music" src="https://cdn.jsdelivr.net/gh/viper08-prog/bridesmaid-invitation@main/Julia%20Cole%20-%20At%20My%20Wedding.mp3" loop preload="auto"></audio>
 
   <svg aria-hidden="true" focusable="false" class="absolute h-0 w-0 overflow-hidden">
     <symbol id="calla-lily" viewBox="0 0 100 140">
       <path d="M49 103C37 86 22 69 19 51C15 30 26 12 44 8C59 5 72 14 73 29C74 44 60 57 47 67C64 60 78 46 82 32C86 17 76 8 65 5C85 7 94 23 88 42C82 63 63 85 49 103Z" fill="#6D1A36"/>
-      <path d="M48 93C37 76 27 62 27 46C26 30 34 18 45 14" fill="none" stroke="#9D5A67" stroke-linecap="round" stroke-width="2.5"/>
+      <path d="M48 93C37 76 27 62 27
       <path d="M46 68C62 46 67 22 56 2" fill="none" stroke="#F4D77A" stroke-linecap="round" stroke-width="9"/>
       <ellipse cx="56" cy="3" rx="5" ry="7" fill="#F4D77A"/>
       <path d="M49 102C49 114 47 125 43 136" fill="none" stroke="#647C38" stroke-linecap="round" stroke-width="3"/>
