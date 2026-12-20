@@ -48,7 +48,6 @@
     /* Pengaturan dasar warna dan tipografi */
     body {
       background-color: #FFFFFF;
-      background-image: url("./bg-image.jpg");
       background-position: center;
       background-size: cover;
       background-attachment: fixed;
@@ -395,10 +394,10 @@
 
           <img
             src="https://cdn.jsdelivr.net/gh/viper08-prog/bridesmaid-invitation@main/Lelan.jpeg"
-            alt="Lailan dan Arif berjalan di tepi pantai"
+            alt="Foto bridesmaid"
             loading="lazy"
             decoding="async"
-            class="envelope-photo"
+            class="envelope-photo guest-photo"
           />
 
           <div class="pocket">
@@ -506,10 +505,10 @@
 
               <img
                 src="https://cdn.jsdelivr.net/gh/viper08-prog/bridesmaid-invitation@main/Lelan.jpeg"
-                alt="Lailan dan Arif berjalan di tepi pantai"
+                alt="Foto bridesmaid"
                 loading="lazy"
                 decoding="async"
-                class="note-photo mx-auto block w-1/2 sm:w-full rounded-2xl border-4 border-white/70 shadow-xl"
+                class="note-photo guest-photo mx-auto block w-1/2 sm:w-full rounded-2xl border-4 border-white/70 shadow-xl"
               />
             </div>
 
@@ -1223,6 +1222,52 @@
         showToast('Link undangan khusus berhasil disalin!');
       });
     });
+
+    // =========================================================================
+    // 1. PARSING NAMA TAMU DARI URL (?to=Nama+Sahabat)
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawGuestParam = urlParams.get('to');
+    const guestName = rawGuestParam && rawGuestParam.trim().length > 0
+      ? rawGuestParam.trim()
+      : 'Sahabat Tersayang';
+      
+    // Base URL jsDelivr GitHub Anda
+    const PHOTO_BASE_URL = 'https://cdn.jsdelivr.net/gh/viper08-prog/bridesmaid-invitation@main/';
+      
+    // Daftar foto: gunakan huruf kecil semua untuk kuncinya (key)
+    const guestPhotos = {
+      'lelan': 'Lelan.jpeg',
+      'dinda ayu': 'dinda-ayu.jpeg',
+      'siti': 'siti.jpeg',
+      // Tambahkan nama bridesmaid lain di sini...
+    };
+    
+    // Foto cadangan jika nama tidak ditemukan di daftar
+    const defaultPhoto = 'Lelan.jpeg';
+    
+    // Ubah foto berdasarkan nama di URL (tidak sensitif huruf besar/kecil)
+    const normalizedGuestName = guestName.toLowerCase();
+    const selectedPhotoFile = guestPhotos[normalizedGuestName] || defaultPhoto;
+    const finalPhotoUrl = PHOTO_BASE_URL + selectedPhotoFile;
+    
+    document.querySelectorAll('.guest-photo').forEach((img) => {
+      img.src = finalPhotoUrl;
+      img.alt = `Foto ${guestName}`;
+    });
+    
+    // Terapkan nama tamu ke seluruh elemen terkait
+    const coverGuestEl = document.getElementById('cover-guest-name');
+    const letterGuestEl = document.getElementById('letter-guest-name');
+    const passGuestEl = document.getElementById('pass-guest-name');
+    const rsvpNameInput = document.getElementById('rsvp-name');
+    
+    if (coverGuestEl) coverGuestEl.textContent = guestName;
+    if (letterGuestEl) letterGuestEl.textContent = guestName;
+    if (passGuestEl) passGuestEl.textContent = guestName;
+    if (rsvpNameInput && guestName !== 'Sahabat Tersayang') {
+      rsvpNameInput.value = guestName;
+    }
   </script>
 </body>
 </html>
