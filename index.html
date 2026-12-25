@@ -821,20 +821,6 @@
               </p>
             </div>
 
-            <!-- Ucapan & Doa -->
-            <div>
-              <label for="rsvp-wish" class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white mb-1.5">
-                Ucapan &amp; Doa untuk Lailan &amp; Arif
-              </label>
-              <textarea
-                id="rsvp-wish"
-                rows="3"
-                required
-                placeholder="Tulis doa terbaik atau pesan manis untuk Lailan & Arif..."
-                class="w-full px-4 py-3 rounded-2xl bg-softcard border border-burgundy/30 text-burgundy text-sm focus:outline-none focus:border-olive focus:ring-2 focus:ring-olive/20"
-              ></textarea>
-            </div>
-
             <button
               type="submit"
               class="w-full bg-burgundy hover:bg-burgundy-deep text-white font-bold text-sm sm:text-base py-4 rounded-full shadow-lg border border-white/30 transition active:scale-[0.99] cursor-pointer"
@@ -857,7 +843,6 @@
               <p><strong>Kehadiran:</strong> <span id="sum-attendance"></span></p>
               <p><strong>Ukuran Busana:</strong> <span id="sum-size" class="bg-olive text-white px-2 py-0.5 rounded-md text-xs font-bold"></span></p>
               <p id="sum-size-detail"></p>
-              <p><strong>Ucapan:</strong> "<span id="sum-wish" class="italic"></span>"</p>
             </div>
 
             <a
@@ -1260,13 +1245,12 @@
         const nameVal = document.getElementById('rsvp-name').value.trim();
         const attendanceVal = document.getElementById('rsvp-attendance').value;
         const sizeVal = sizeInput.value;
-        const wishVal = document.getElementById('rsvp-wish').value.trim();
         const sizeDetailVal = sizeDetails[sizeVal];
         const submitButton = rsvpForm.querySelector('button[type="submit"]');
         const originalSubmitText = submitButton.textContent;
 
-        if (!nameVal || !wishVal) {
-          showToast('Nama lengkap dan ucapan harus diisi.');
+        if (!nameVal) {
+          showToast('Nama lengkap harus diisi.');
           return;
         }
 
@@ -1274,9 +1258,7 @@
         document.getElementById('sum-attendance').textContent = attendanceVal;
         document.getElementById('sum-size').textContent = sizeVal;
         document.getElementById('sum-size-detail').innerHTML = `<strong>Detail:</strong> ${sizeDetailVal}`;
-        document.getElementById('sum-wish').textContent = wishVal;
-
-        const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Sabtu, 12 Desember 2026).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Detail Ukuran:* ${sizeDetailVal}\n• *Ucapan & Doa:* "${wishVal}"\n\nSampai ketemu di hari bahagia! 💕`;
+        const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Sabtu, 12 Desember 2026).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Detail Ukuran:* ${sizeDetailVal}\n\nSampai ketemu di hari bahagia! 💕`;
         waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
         summaryCard.classList.remove('hidden');
@@ -1297,7 +1279,7 @@
           attendance: attendanceVal,
           size: sizeVal,
           sizeDetail: sizeDetailVal,
-          wish: wishVal
+          wish: ''
         };
 
         try {
