@@ -553,7 +553,7 @@
             <div class="pt-1">
               <p class="text-[9px] uppercase tracking-[0.22em] text-olive font-semibold">OUR STORY</p>
               <h3 class="mt-1 text-2xl sm:text-3xl font-bold uppercase leading-[0.95] text-burgundy">More Than<br />Friends</h3>
-              <p class="mt-3 text-[11px] sm:text-xs leading-[1.55] text-burgundy/85">
+              <p id="friend-story-message" class="mt-3 text-[11px] sm:text-xs leading-[1.55] text-burgundy/85">
                 You've been there through every season — the highs, the lows, and everything in between. I'm so grateful for you and the love and support and laughter that you've given me. I can't imagine this special day without you standing by my side.
               </p>
               <div class="friend-photo mt-5 aspect-[4/5] p-1.5">
@@ -581,7 +581,7 @@
             </div>
           </div>
 
-          <p class="mt-5 text-xs sm:text-sm text-white/85">Pilih jawabanmu di bawah ini ya! Hati-hati tombol sebelah kanan agak pemalu 😉</p>
+          <p class="mt-5 text-sm sm:text-base font-medium text-white/90">Pilih jawabanmu di bawah ini ya!</p>
           <div id="buttons-arena" class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
             <button
               id="yes-btn"
@@ -685,13 +685,13 @@
               <div class="flex-1">
                 <p class="text-xs uppercase tracking-widest text-white/75 font-medium">Lokasi Acara</p>
                 <p class="font-semibold text-base sm:text-lg text-white mt-0.5 leading-snug">
-                  Gedung Pertemuan &amp; Masjid Agung
+                  Kito Convention Hall
                 </p>
                 <p class="text-xs sm:text-sm text-white/85 mt-1">
-                  Jl. Merdeka Barat No. 3, Kota Malang
+                  Jl. Dahlan Tj. No.102, Tj. Morawa A, Kec. Tj. Morawa, Kabupaten Deli Serdang
                 </p>
                 <a
-                  href="https://maps.google.com/?q=Masjid+Agung+Jami+Malang+Jl.+Merdeka+Barat+No.+3"
+                  href="https://maps.app.goo.gl/eNVtRNT1EEBeDUdf6?g_st=ic
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 mt-3 bg-purewhite text-burgundy hover:bg-burgundy-soft text-xs font-bold px-4 py-2 rounded-full shadow-sm transition"
@@ -1394,6 +1394,19 @@
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
     const photoFileBase = normalizedGuestName.replace(/[^a-z0-9]/g, '');
+    const guestStories = {
+      'lelan': "Lelan, your thoughtful heart and easy laughter have made so many moments brighter. I treasure the friendship we've built and the memories still waiting for us. Having you close on my wedding day would make it even more special.",
+      'balqist': "Balqist, your warmth has a way of making every gathering feel more joyful. I'm grateful for the kindness and happiness you bring into my life. Sharing my wedding day with you by my side would mean so much.",
+      'tiur': "Tiur, the joy and sincerity you bring to our friendship are gifts I hold close. I hope we keep making beautiful memories through every new chapter. I would love to have you beside me on my wedding day.",
+      'cici': "Cici, I'm thankful for the laughter, encouragement, and lovely moments we share. Your friendship makes life's journey brighter, and I can't imagine celebrating this milestone without you there beside me.",
+      'maysya': "Maysya, your caring spirit and cheerful presence make our friendship so special. I'm grateful for every moment we've shared and excited for all the memories still ahead. It would mean the world to have you with me on my wedding day.",
+      'sinta': "2016 ternyata 10 tahun lalu dan dirimu masih stay disini jadi tempat untuk ku pulang sin. aku masih inget dirimu nangis di K3 mart waktu itu karna aku, makasih ya udah jadi temen yg tulus.kadang aku masih ngerasa takut sama keputusan yg aku ambil sin, tentang bagaimana aku waktu kecil, tentang akan seperti apa masa depan ku. dukung dan doain aku terus ya sin, hari ini, besok dan kedepannya"
+    };
+    const friendStoryEl = document.getElementById('friend-story-message');
+    if (friendStoryEl && guestStories[normalizedGuestName]) {
+      friendStoryEl.textContent = guestStories[normalizedGuestName];
+    }
+
     const selectedPhotoFiles = guestPhotos[normalizedGuestName] || [
       `${photoFileBase}1.jpeg`,
       `${photoFileBase}2.jpeg`
