@@ -923,6 +923,17 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // ================================================================
+      // KONFIGURASI GOOGLE SHEETS
+      // Tempel URL Web App dari Google Apps Script Spreadsheet
+      // "RSVP-bridesmaid" setelah deployment.
+      // ================================================================
+      const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby2KdFkCo5N508Ug70Vdv_kXNU5LpDoyqZ6wCtlkX_ERqcosMOXthv5HYcTLDRp8zTghA/exec';
+      const isRsvpSheetConfigured = () =>
+        RSVP_SCRIPT_URL &&
+        RSVP_SCRIPT_URL.startsWith('https://script.google.com/') &&
+        !RSVP_SCRIPT_URL.includes('PASTE_URL');
+
       // =========================================================================
       // 1. PARSING NAMA TAMU DARI URL (?to=Nama+Sahabat)
       // =========================================================================
@@ -1224,13 +1235,20 @@
       const summaryCard = document.getElementById('rsvp-summary-card');
       const waShareBtn = document.getElementById('wa-share-btn');
 
-      rsvpForm.addEventListener('submit', (e) => {
+      rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameVal = document.getElementById('rsvp-name').value.trim();
         const attendanceVal = document.getElementById('rsvp-attendance').value;
         const sizeVal = sizeInput.value;
         const wishVal = document.getElementById('rsvp-wish').value.trim();
         const sizeDetailVal = sizeDetails[sizeVal];
+        const submitButton = rsvpForm.querySelector('button[type="submit"]');
+        const originalSubmitText = submitButton.textContent;
+
+        if (!nameVal || !wishVal) {
+          showToast('Nama lengkap dan ucapan harus diisi.');
+          return;
+        }
 
         document.getElementById('sum-name').textContent = nameVal;
         document.getElementById('sum-attendance').textContent = attendanceVal;
@@ -1243,8 +1261,40 @@
 
         summaryCard.classList.remove('hidden');
         spawnPetals(30);
-        showToast('Konfirmasi berhasil dibuat! Klik tombol WhatsApp untuk mengirim.');
         summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (!isRsvpSheetConfigured()) {
+          showToast('Konfirmasi dibuat dalam mode preview. Google Sheets belum dikonfigurasi.');
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Mengirim ke Spreadsheet...';
+
+        const payload = {
+          timestamp: new Date().toISOString(),
+          name: nameVal,
+          attendance: attendanceVal,
+          size: sizeVal,
+          sizeDetail: sizeDetailVal,
+          wish: wishVal
+        };
+
+        try {
+          await fetch(RSVP_SCRIPT_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          showToast('Konfirmasi berhasil dikirim ke Spreadsheet!');
+        } catch (error) {
+          console.error('Gagal mengirim RSVP ke Spreadsheet:', error);
+          showToast('Konfirmasi dibuat, tetapi gagal dikirim ke Spreadsheet.');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalSubmitText;
+        }
       });
 
       // =========================================================================
@@ -1288,7 +1338,7 @@
     });
 
     // =========================================================================
-    // 1. PARSING NAMA TAMU DARI URL (?to=Nama+Sahabat)
+    // 12. PARSING NAMA TAMU DARI URL (?to=Nama+Sahabat)
     // =========================================================================
     const urlParams = new URLSearchParams(window.location.search);
     const rawGuestParam = urlParams.get('to');
