@@ -756,14 +756,63 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
                 Pilihan Ukuran Busana / Kain
               </label>
-              <div class="grid grid-cols-5 gap-2" id="size-selector">
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-2" id="size-selector">
                 <button type="button" data-size="S" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">S</button>
                 <button type="button" data-size="M" class="size-btn py-2.5 rounded-xl bg-burgundy text-white border border-burgundy text-xs font-bold shadow-sm transition cursor-pointer">M</button>
                 <button type="button" data-size="L" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">L</button>
                 <button type="button" data-size="XL" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">XL</button>
+                <button type="button" data-size="XXL" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">XXL</button>
+                <button type="button" data-size="XXXL" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">XXXL</button>
                 <button type="button" data-size="Custom" class="size-btn py-2.5 rounded-xl bg-olive-tint border border-olive-tint text-xs font-bold text-olive transition cursor-pointer">Custom</button>
               </div>
               <input type="hidden" id="rsvp-size" value="M" />
+
+              <div class="mt-3 overflow-hidden rounded-2xl border border-white/30 bg-white/95" aria-label="Tabel ukuran busana">
+                <table class="w-full text-center text-burgundy">
+                  <thead class="bg-softcard text-[10px] sm:text-xs uppercase tracking-wider">
+                    <tr>
+                      <th class="px-2 py-2.5 font-bold">Ukuran</th>
+                      <th class="px-2 py-2.5 font-bold">Panjang Atasan</th>
+                      <th class="px-2 py-2.5 font-bold">Lebar Dada</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-burgundy/10 text-xs sm:text-sm">
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">S</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">88 cm</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">M</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">94 cm</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">L</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">100 cm</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">XL</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">106 cm</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">XXL</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">112 cm</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2 py-2.5 font-bold">XXXL</td>
+                      <td class="px-2 py-2.5">75 cm</td>
+                      <td class="px-2 py-2.5">118 cm</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p id="selected-size-detail" class="mt-2 text-xs font-medium text-white/90">
+                Ukuran M: panjang atasan 75 cm, lebar dada 94 cm
+              </p>
             </div>
 
             <!-- Ucapan & Doa -->
@@ -801,6 +850,7 @@
               <p><strong>Nama:</strong> <span id="sum-name"></span></p>
               <p><strong>Kehadiran:</strong> <span id="sum-attendance"></span></p>
               <p><strong>Ukuran Busana:</strong> <span id="sum-size" class="bg-olive text-white px-2 py-0.5 rounded-md text-xs font-bold"></span></p>
+              <p id="sum-size-detail"></p>
               <p><strong>Ucapan:</strong> "<span id="sum-wish" class="italic"></span>"</p>
             </div>
 
@@ -1145,6 +1195,16 @@
       // =========================================================================
       const sizeBtns = document.querySelectorAll('.size-btn');
       const sizeInput = document.getElementById('rsvp-size');
+      const selectedSizeDetail = document.getElementById('selected-size-detail');
+      const sizeDetails = {
+        S: 'Ukuran S: panjang atasan 75 cm, lebar dada 88 cm',
+        M: 'Ukuran M: panjang atasan 75 cm, lebar dada 94 cm',
+        L: 'Ukuran L: panjang atasan 75 cm, lebar dada 100 cm',
+        XL: 'Ukuran XL: panjang atasan 75 cm, lebar dada 106 cm',
+        XXL: 'Ukuran XXL: panjang atasan 75 cm, lebar dada 112 cm',
+        XXXL: 'Ukuran XXXL: panjang atasan 75 cm, lebar dada 118 cm',
+        Custom: 'Ukuran Custom: detail ukuran akan dikonfirmasi langsung'
+      };
 
       sizeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1154,7 +1214,9 @@
           });
           btn.classList.remove('bg-olive-tint', 'border-olive-tint', 'text-olive');
           btn.classList.add('bg-burgundy', 'text-white', 'border-burgundy', 'shadow-sm');
-          sizeInput.value = btn.getAttribute('data-size');
+          const selectedSize = btn.getAttribute('data-size');
+          sizeInput.value = selectedSize;
+          selectedSizeDetail.textContent = sizeDetails[selectedSize];
         });
       });
 
@@ -1168,13 +1230,15 @@
         const attendanceVal = document.getElementById('rsvp-attendance').value;
         const sizeVal = sizeInput.value;
         const wishVal = document.getElementById('rsvp-wish').value.trim();
+        const sizeDetailVal = sizeDetails[sizeVal];
 
         document.getElementById('sum-name').textContent = nameVal;
         document.getElementById('sum-attendance').textContent = attendanceVal;
         document.getElementById('sum-size').textContent = sizeVal;
+        document.getElementById('sum-size-detail').innerHTML = `<strong>Detail:</strong> ${sizeDetailVal}`;
         document.getElementById('sum-wish').textContent = wishVal;
 
-        const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Sabtu, 12 Desember 2026).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Ucapan & Doa:* "${wishVal}"\n\nSampai ketemu di hari bahagia! 💕`;
+        const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Sabtu, 12 Desember 2026).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Detail Ukuran:* ${sizeDetailVal}\n• *Ucapan & Doa:* "${wishVal}"\n\nSampai ketemu di hari bahagia! 💕`;
         waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
         summaryCard.classList.remove('hidden');
