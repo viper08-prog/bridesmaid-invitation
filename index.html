@@ -835,7 +835,7 @@
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
               </svg>
-              <span>Konfirmasi Tersimpan!</span>
+              <span id="rsvp-summary-title">Ringkasan Konfirmasi</span>
             </div>
 
             <div class="bg-white/90 p-4 rounded-xl border border-burgundy/20 text-xs sm:text-sm space-y-1.5 text-burgundy">
@@ -921,9 +921,7 @@
       // ================================================================
       const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxj5_97DBIfBMW7QDQ8xfBAmni12BCbVQr7aHD_WjSHvIaTB0FmaG-kwpKVGhBNPmQbwQ/exec';
       const isRsvpSheetConfigured = () =>
-        RSVP_SCRIPT_URL &&
-        RSVP_SCRIPT_URL.startsWith('https://script.google.com/') &&
-        !RSVP_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbxj5_97DBIfBMW7QDQ8xfBAmni12BCbVQr7aHD_WjSHvIaTB0FmaG-kwpKVGhBNPmQbwQ/exec');
+        /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(RSVP_SCRIPT_URL);
 
       // =========================================================================
       // 1. PARSING NAMA TAMU DARI URL (?to=Nama+Sahabat)
@@ -1239,9 +1237,17 @@
       const rsvpForm = document.getElementById('rsvp-form');
       const summaryCard = document.getElementById('rsvp-summary-card');
       const waShareBtn = document.getElementById('wa-share-btn');
+      const summaryTitle = document.getElementById('rsvp-summary-title');
+
+      function showRsvpSummary() {
+        summaryCard.classList.remove('hidden');
+        spawnPetals(30);
+        summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
 
       rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        summaryCard.classList.add('hidden');
         const nameVal = document.getElementById('rsvp-name').value.trim();
         const attendanceVal = document.getElementById('rsvp-attendance').value;
         const sizeVal = sizeInput.value;
@@ -1261,11 +1267,8 @@
         const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Sabtu, 12 Desember 2026).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Detail Ukuran:* ${sizeDetailVal}\n\nSampai ketemu di hari bahagia! 💕`;
         waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
-        summaryCard.classList.remove('hidden');
-        spawnPetals(30);
-        summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
         if (!isRsvpSheetConfigured()) {
+          showRsvpSummary();
           showToast('Konfirmasi dibuat dalam mode preview. Google Sheets belum dikonfigurasi.');
           return;
         }
@@ -1274,7 +1277,6 @@
         submitButton.textContent = 'Mengirim ke Spreadsheet...';
 
         const payload = {
-          timestamp: new Date().toISOString(),
           name: nameVal,
           attendance: attendanceVal,
           size: sizeVal,
@@ -1283,16 +1285,28 @@
         };
 
         try {
-          await fetch(RSVP_SCRIPT_URL, {
+          const response = await fetch(RSVP_SCRIPT_URL, {
             method: 'POST',
             redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
-          showToast('Konfirmasi berhasil dikirim ke Spreadsheet!');
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            throw new Error(`Respons endpoint bukan JSON (HTTP ${response.status}). Periksa URL deployment dan akses publik Apps Script.`);
+          }
+          if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || `Endpoint RSVP merespons HTTP ${response.status}.`);
+          }
+          summaryTitle.textContent = 'Konfirmasi Tersimpan!';
+          showRsvpSummary();
+          showToast(result.message || 'Konfirmasi berhasil dikirim ke Spreadsheet!');
         } catch (error) {
           console.error('Gagal mengirim RSVP ke Spreadsheet:', error);
-          showToast('Konfirmasi dibuat, tetapi gagal dikirim ke Spreadsheet.');
+          const errorMessage = error instanceof Error ? error.message : String(error);
+          showToast(`Gagal mengirim RSVP: ${errorMessage}`);
         } finally {
           submitButton.disabled = false;
           submitButton.textContent = originalSubmitText;
